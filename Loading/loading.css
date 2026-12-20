@@ -1,300 +1,524 @@
-
-/* ------------------------------
-   1. CULORI ȘI VARIABILE
------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --color-background: #F7F6F2;
-    --color-surface: #FFFFFF;
-    --color-primary: #344E41;
-    --color-primary-light: #6B8877;
-    --color-accent: #D9A86C;
-    --color-text: #252923;
-    --color-text-muted: #85877F;
-    --color-border: #E9E7E0;
-
-    --font-main: "Inter", "Segoe UI", sans-serif;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #20243a;
+  --muted: #858ba0;
+  --line: #edf0f6;
+  --purple: #7667e8;
+  --purple-dark: #6656db;
+  --purple-light: #f0edff;
+  --coral: #f18475;
+  --shadow: 0 8px 28px rgba(34, 42, 80, .045);
+  font-family: 'DM Sans', sans-serif;
 }
 
-/* ------------------------------
-   2. RESET
------------------------------- */
+:root[data-accent="blue"] {
+  --purple: #508ad8;
+  --purple-dark: #3f78c6;
+  --purple-light: #eaf3ff;
+}
+
+:root[data-accent="mint"] {
+  --purple: #35a98b;
+  --purple-dark: #299176;
+  --purple-light: #e8faf4;
+}
+
+:root[data-accent="coral"] {
+  --purple: #e7796b;
+  --purple-dark: #d46557;
+  --purple-light: #fff0ed;
+}
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    font-family: var(--font-main);
-    background: var(--color-background);
-    color: var(--color-text);
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
 }
 
-.loading-screen {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 36px 7%;
+.app-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ------------------------------
-   3. BRAND
+   TOPBAR (matches Dashboard)
 ------------------------------ */
+
+.topbar {
+  height: 78px;
+  padding: 0 clamp(22px, 5vw, 76px);
+  background: rgba(255, 255, 255, .88);
+  border-bottom: 1px solid #eceef5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font: 800 25px 'Manrope', sans-serif;
+  letter-spacing: -1.2px;
 }
 
-.brand-icon {
-    width: 34px;
-    height: 34px;
-    background: var(--color-primary);
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-    animation: appear 0.7s ease both;
+.brand > span {
+  display: inline-flex;
+  align-items: center;
 }
 
-.brand-icon span {
-    width: 11px;
-    height: 11px;
-    border: 2px solid white;
-    border-radius: 50%;
-    position: relative;
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  color: white;
+  background: var(--purple);
+  border-radius: 12px;
+  font-size: 25px;
+  font-weight: 800;
 }
 
-.brand-icon span::after {
-    content: "";
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    background: var(--color-accent);
-    border-radius: 50%;
-    right: -5px;
-    top: -4px;
+.brand-dot,
+.heading-period {
+  color: var(--purple);
 }
 
-.brand-name {
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: -1px;
+.logo {
+  display: inline-block;
+  vertical-align: middle;
+  height: 38px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
 }
 
-.brand-name > span {
-    color: var(--color-accent);
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.date-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid #e9e7fb;
+  border-radius: 13px;
+  background: #fff;
+  color: #68617e;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.date-spark {
+  color: var(--purple);
+  font-size: 16px;
+}
+
+.skip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--purple-light);
+  color: var(--purple);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .15s, transform .15s;
+}
+
+.skip-button:hover {
+  background: var(--purple);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 /* ------------------------------
-   4. CONȚINUT PRINCIPAL
+   MAIN LOADING LAYOUT
 ------------------------------ */
 
-.loading-content {
-    width: 100%;
-    max-width: 520px;
-    margin: auto;
-    padding: 65px 0;
+.loading-shell {
+  width: min(1240px, 100%);
+  flex: 1;
+  margin: 0 auto;
+  padding: 36px clamp(22px, 5vw, 76px) 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
 }
 
-.loading-main {
-    margin-top: 65px;
-    animation: appear 0.8s ease both;
+.loading-grid {
+  margin: auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 20px;
+  align-items: stretch;
 }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid #eef0f6;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  animation: appear .55s ease both;
+}
+
+.loading-main-panel {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-heading h2 {
+  margin: 3px 0 0;
+  font: 750 18px 'Manrope', sans-serif;
+  letter-spacing: -.4px;
+}
+
+.heading-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.purple-icon { color: var(--purple); background: var(--purple-light); }
+.coral-icon { color: #e7796b; background: #fff0ed; }
+.mint-icon { color: #35a98b; background: #e8faf4; }
+.blue-icon { color: #508ad8; background: #eaf3ff; }
+.yellow-icon { color: #c99625; background: #fff6d9; }
 
 .eyebrow {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    color: var(--color-primary-light);
-    margin-bottom: 24px;
+  margin: 0;
+  color: #969bb0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.sub-label {
+  display: block;
+  margin-top: 3px;
+  color: var(--text);
+  font: 750 14px 'Manrope', sans-serif;
+}
+
+.count-pill {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--purple);
+  background: var(--purple-light);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 h1 {
-    font-size: clamp(36px, 5vw, 56px);
-    line-height: 1.12;
-    letter-spacing: -2.5px;
-    font-weight: 600;
-}
-
-h1 span {
-    color: var(--color-primary-light);
+  margin: 22px 0 10px;
+  font: 800 clamp(26px, 3.2vw, 38px)/1.18 'Manrope', sans-serif;
+  letter-spacing: -1.3px;
 }
 
 .loading-description {
-    margin-top: 20px;
-    max-width: 360px;
-    color: var(--color-text-muted);
-    font-size: 14px;
-    line-height: 1.8;
+  margin: 0;
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
 }
 
 /* ------------------------------
-   5. PROGRES
+   PROGRESS BAR
 ------------------------------ */
 
 .progress-section {
-    margin-top: 48px;
+  margin-top: 26px;
 }
 
 .progress-labels {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 12px;
-    font-size: 11px;
-    color: var(--color-text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
 }
 
-#progress-value {
-    color: var(--color-primary);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
+#loading-status {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.progress-hint {
+  color: var(--muted);
+  font-size: 11px;
 }
 
 .progress-track {
-    width: 100%;
-    height: 4px;
-    background: #E5E4DC;
-    border-radius: 10px;
-    overflow: hidden;
+  width: 100%;
+  height: 9px;
+  background: var(--purple-light);
+  border-radius: 99px;
+  overflow: hidden;
 }
 
 .progress-bar {
-    width: 0%;
-    height: 100%;
-    background: var(--color-primary);
-    border-radius: inherit;
-    transition: width 0.3s ease;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), #998cf2);
+  border-radius: inherit;
+  transition: width .3s ease;
 }
 
 /* ------------------------------
-   6. CARD PENTRU SFATURI
+   STEPS TIMELINE
 ------------------------------ */
 
-.tip-card {
-    margin-top: 52px;
-    padding: 22px 24px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 14px;
-    animation: appear 1s ease both;
+.steps-timeline {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
 }
 
-.tip-heading {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--color-primary);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  transition: color .2s;
 }
 
-.tip-icon {
-    color: var(--color-accent);
-    font-size: 17px;
+.step-dot {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid #dfe2ee;
+  background: #fff;
+  color: #a3a8ba;
+  font-size: 10px;
+  font-weight: 800;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.step-item.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.step-item.active .step-dot {
+  border-color: var(--purple);
+  color: var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-light);
+}
+
+.step-item.done {
+  color: var(--text);
+}
+
+.step-item.done .step-dot {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+}
+
+/* ------------------------------
+   SIDE COLUMN (TIP + MINI CARDS)
+------------------------------ */
+
+.loading-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tip-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tip-quote-box {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #fffaf0;
+  border: 1px solid #fdf0cf;
 }
 
 .tip-text {
-    margin-top: 16px;
-    font-size: 14px;
-    line-height: 1.8;
-    color: #53564F;
-    transition: opacity 0.2s ease;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #4f4b3c;
+  transition: opacity .2s ease;
 }
 
-.tip-counter {
-    display: block;
-    margin-top: 20px;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    color: #A1A197;
+.mini-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  flex: 1;
+}
+
+.mini-preview-card {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-preview-card .heading-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.mini-preview-card strong {
+  display: block;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.mini-preview-card small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--muted);
 }
 
 /* ------------------------------
-   7. FOOTER
+   FOOTER
 ------------------------------ */
 
 .loading-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    color: var(--color-text-muted);
-    font-size: 10px;
-    letter-spacing: 0.3px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  color: #a0a4b4;
+  font-size: 10px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  color: #6c7086;
+  font: 800 13px 'Manrope', sans-serif;
+}
+
+.loading-footer .logo {
+  height: 22px;
+  max-width: 110px;
 }
 
 .footer-version {
-    font-size: 9px;
-    letter-spacing: 1.3px;
+  font-size: 9px;
+  letter-spacing: 1.3px;
 }
-
-/* ------------------------------
-   8. ANIMAȚII
------------------------------- */
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ------------------------------
-   9. RESPONSIVE
+   RESPONSIVE
 ------------------------------ */
 
-@media (max-width: 600px) {
-    .loading-screen {
-        padding: 24px 22px;
-    }
+@media (max-width: 960px) {
+  .loading-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
-    .loading-content {
-        padding: 55px 0;
-    }
+@media (max-width: 760px) {
+  .topbar {
+    height: 68px;
+    padding: 0 18px;
+  }
+  .brand .logo {
+    height: 32px;
+    max-width: 130px;
+  }
+  .date-pill {
+    display: none;
+  }
+  .loading-shell {
+    padding: 24px 16px 20px;
+  }
+  .loading-main-panel,
+  .tip-panel {
+    padding: 20px;
+  }
+  .steps-timeline {
+    grid-template-columns: 1fr;
+  }
+  .loading-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 
-    .loading-main {
-        margin-top: 48px;
-    }
-
-    h1 {
-        font-size: clamp(34px, 9vw, 46px);
-        letter-spacing: -1.8px;
-    }
-
-    .progress-section {
-        margin-top: 38px;
-    }
-
-    .tip-card {
-        margin-top: 38px;
-        padding: 20px;
-    }
-
-    .loading-footer {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-    }
+@media (max-width: 420px) {
+  .brand .logo {
+    height: 26px;
+    max-width: 110px;
+  }
+  .mini-preview-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,90 +1,146 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#F7F6F2">
-    <title>Organi-Time</title>
-    
-    <link rel="stylesheet" href="Loading/loading.css">
-    <script src="Loading/loading.js" defer></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>OrganiTime — Se pregătește spațiul tău</title>
+  <link rel="stylesheet" href="Loading/loading.css">
+  <script src="Loading/loading.js" defer></script>
 </head>
-
 <body>
-    <main class="loading-screen">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="OrganiTime">
+        <span class="brand-mark">t</span>
+        <span><img class="logo" src="organitime-logo.png" alt="OrganiTime logo"><span class="brand-dot">.</span></span>
+      </div>
+      <div class="topbar-right">
+        <div class="date-pill">
+          <span class="date-spark">✦</span>
+          <span id="loadingDate">Astăzi</span>
+        </div>
+        <a class="skip-button" href="Dashboard/dashboard.html">Intră acum <span>→</span></a>
+      </div>
+    </header>
 
-        <section class="loading-content">
+    <main class="loading-shell">
+      <section class="loading-grid" aria-label="Încărcare OrganiTime">
+        <article class="panel loading-main-panel">
+          <div class="panel-heading">
+            <div class="heading-icon purple-icon" aria-hidden="true">✦</div>
+            <div>
+              <p class="eyebrow">UN MOMENT PENTRU TINE</p>
+              <span class="sub-label">INIȚIALIZARE SPAȚIU</span>
+            </div>
+            <span class="count-pill" id="progress-value">0%</span>
+          </div>
 
-            <header class="brand">
-                <div class="brand-icon" aria-hidden="true">
-                    <span></span>
-                </div>
+          <h1>
+            Pregătește-te să faci loc lucrurilor
+            <span class="heading-period">importante.</span>
+          </h1>
 
-                <span class="brand-name">focus<span>.</span></span>
-            </header>
+          <p class="loading-description">
+            Organizăm spațiul tău pentru un nou început. Mai multă claritate, mai puțin haos.
+          </p>
 
-            <div class="loading-main">
-                <p class="eyebrow">UN MOMENT PENTRU TINE</p>
-
-                <h1>
-                    Pregătește-te să<br>
-                    faci loc lucrurilor<br>
-                    <span>importante.</span>
-                </h1>
-
-                <p class="loading-description">
-                    Organizăm spațiul tău pentru un nou început.
-                </p>
-
-                <div class="progress-section">
-                    <div class="progress-labels">
-                        <span id="loading-status" aria-live="polite">
-                            Pregătim spațiul tău...
-                        </span>
-
-                        <span id="progress-value">0%</span>
-                    </div>
-
-                    <div
-                        class="progress-track"
-                        id="progress-track"
-                        role="progressbar"
-                        aria-label="Progresul încărcării"
-                        aria-valuemin="0"
-                        aria-valuemax="100"
-                        aria-valuenow="0"
-                    >
-                        <div class="progress-bar" id="progress-bar"></div>
-                    </div>
-                </div>
+          <div class="progress-section">
+            <div class="progress-labels">
+              <span id="loading-status" aria-live="polite">Pregătim spațiul tău...</span>
+              <span class="progress-hint">Se deschide dashboard-ul</span>
             </div>
 
-            <aside class="tip-card" aria-live="polite">
-                <div class="tip-heading">
-                    <span class="tip-icon" aria-hidden="true">✳</span>
-                    <span>UN GÂND PENTRU TINE</span>
-                </div>
+            <div
+              class="progress-track"
+              id="progress-track"
+              role="progressbar"
+              aria-label="Progresul încărcării"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
 
-                <p class="tip-text" id="tip-text">
-                    Nu trebuie să faci totul astăzi.
-                    Trebuie doar să știi care este următorul pas.
-                </p>
+          <div class="steps-timeline" id="loadingSteps" aria-label="Etapele pregătirii">
+            <div class="step-item active" data-threshold="0">
+              <span class="step-dot">1</span>
+              <span class="step-text">Pregătim spațiul de lucru</span>
+            </div>
+            <div class="step-item" data-threshold="25">
+              <span class="step-dot">2</span>
+              <span class="step-text">Încărcăm programul și calendarul</span>
+            </div>
+            <div class="step-item" data-threshold="55">
+              <span class="step-dot">3</span>
+              <span class="step-text">Sincronizăm obiectivele și seria</span>
+            </div>
+            <div class="step-item" data-threshold="85">
+              <span class="step-dot">4</span>
+              <span class="step-text">Totul este pregătit pentru tine</span>
+            </div>
+          </div>
+        </article>
 
-                <span class="tip-counter" id="tip-counter">
-                    SFAT 01 / 05
-                </span>
-            </aside>
+        <div class="loading-side">
+          <aside class="panel tip-panel" aria-live="polite">
+            <div class="panel-heading">
+              <div class="heading-icon yellow-icon" aria-hidden="true">✳</div>
+              <div>
+                <p class="eyebrow">UN GÂND PENTRU TINE</p>
+                <h2>Inspirație</h2>
+              </div>
+              <span class="count-pill" id="tip-counter">SFAT 01 / 05</span>
+            </div>
 
-        </section>
+            <div class="tip-quote-box">
+              <p class="tip-text" id="tip-text">
+                Nu trebuie să faci totul astăzi. Trebuie doar să știi care este următorul pas.
+              </p>
+            </div>
+          </aside>
 
-        <footer class="loading-footer">
-            <span>Mai multă claritate. Mai puțin haos.</span>
-            <span class="footer-version">YOUR TIME, YOUR WAY.</span>
-        </footer>
+          <section class="mini-preview-grid" aria-label="Funcționalități pregătite">
+            <div class="panel mini-preview-card">
+              <div class="heading-icon purple-icon" aria-hidden="true">☷</div>
+              <div>
+                <strong>Program zilnic</strong>
+                <small>Sarcini pe ore</small>
+              </div>
+            </div>
+            <div class="panel mini-preview-card">
+              <div class="heading-icon coral-icon" aria-hidden="true">▦</div>
+              <div>
+                <strong>Calendar</strong>
+                <small>Evenimente clare</small>
+              </div>
+            </div>
+            <div class="panel mini-preview-card">
+              <div class="heading-icon mint-icon" aria-hidden="true">◎</div>
+              <div>
+                <strong>Obiective</strong>
+                <small>Pas cu pas</small>
+              </div>
+            </div>
+            <div class="panel mini-preview-card">
+              <div class="heading-icon blue-icon" aria-hidden="true">↗</div>
+              <div>
+                <strong>Progres & Streak</strong>
+                <small>Consecvență</small>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
 
+      <footer class="loading-footer">
+        <span class="footer-brand"><img class="logo" src="organitime-logo.png" alt="OrganiTime logo"><span class="brand-dot">.</span></span>
+        <span>Mai multă claritate. Mai puțin haos.</span>
+        <span class="footer-version">YOUR TIME, YOUR WAY.</span>
+      </footer>
     </main>
+  </div>
 </body>
 </html>
